@@ -24,6 +24,14 @@ powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\Review-Access.ps1 -P
 
 Blair signed in two days before the review. Checking employment status independently of login recency brings that enabled admin account to the reviewer's attention. Casey falls exactly on the inactivity threshold. Ellis needs follow-up because the export has no login date.
 
+## What changes at 91 days?
+
+```powershell
+.\Review-Access.ps1 -Path .\accounts.csv -AsOf 2026-12-20 -InactiveDays 91
+```
+
+The same snapshot now produces two findings. Casey last signed in exactly 90 days before the review, so raising the cutoff by one day removes Casey from the report. Blair still appears because employment ended while admin access was enabled. Ellis still appears because a blank login date leaves the length of inactivity unknown.
+
 ## Use another snapshot
 
 Supply a CSV with the same header as the sample. Each row represents one account. Use `yes` or `no` for enabled, `admin` or `standard` for role, and `active` or `ended` for employment. Login dates use `yyyy-MM-dd`. A blank date means unknown.
