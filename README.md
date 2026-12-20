@@ -1,5 +1,7 @@
 # Access Review
 
+[![Access Review tests](https://github.com/etiennematisse/access-review/actions/workflows/tests.yml/badge.svg)](https://github.com/etiennematisse/access-review/actions/workflows/tests.yml)
+
 A PowerShell tool for reviewing a snapshot of user accounts. It flags enabled accounts with ended employment, missing login history, or a last login at least 90 days before the review. Each finding includes the account's role so a reviewer can identify privileged access.
 
 ## Run the demo
@@ -42,3 +44,13 @@ Supply a CSV with the same header as the sample. Each row represents one account
 ```
 
 The tool reads a snapshot and emits one object per finding. A reviewer can confirm employment status with HR, verify whether login history is complete, and check with the account owner before changing access.
+
+## Run the tests
+
+With Pester 5 installed, run the suite from the repository directory.
+
+```powershell
+Invoke-Pester -Path ./tests -Output Detailed
+```
+
+GitHub Actions runs the same five checks on every push and pull request.
