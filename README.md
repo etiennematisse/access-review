@@ -53,4 +53,4 @@ With Pester 5 installed, run the suite from the repository directory.
 Invoke-Pester -Path ./tests -Output Detailed
 ```
 
-GitHub Actions runs the same five checks on every push and pull request.
+GitHub Actions runs the suite on every push and pull request. One test checks that an enabled former employee who last signed in 90 days ago receives a separate finding for each condition.
