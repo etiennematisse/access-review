@@ -35,4 +35,15 @@ Describe 'Access review findings for the sample snapshot' {
         $ellis.Count | Should -Be 1
         $ellis[0].Finding | Should -Be 'Missing login history'
     }
+
+    It 'reports both ended employment and 90 days of inactivity for the same account' {
+        $casePath = Join-Path $TestDrive 'overlapping-findings.csv'
+        Copy-Item -LiteralPath $snapshot -Destination $casePath
+        Add-Content -LiteralPath $casePath -Value 'demo-morgan,yes,admin,ended,2026-09-21'
+
+        $morgan = @(& $scriptPath -Path $casePath -AsOf $asOf | Where-Object Account -eq 'demo-morgan')
+        $morgan.Count | Should -Be 2
+        $morgan.Finding | Should -Contain 'Employment ended'
+        $morgan.Finding | Should -Contain 'Inactive for 90 days'
+    }
 }
